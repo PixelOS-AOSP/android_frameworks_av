@@ -848,7 +848,7 @@ void GraphicBufferSource::submitEndOfInputStream_l() {
 
 status_t GraphicBufferSource::acquireBuffer_l(VideoBuffer* ab) {
     BufferItem bi;
-    status_t err = mBufferItemConsumer->acquireBuffer(&bi, 0);
+    status_t err = mBufferItemConsumer->acquireBuffer(&bi, 0, /* waitForFence = */ false);
     if (err == BufferQueue::NO_BUFFER_AVAILABLE) {
         // shouldn't happen
         ALOGW("acquireBuffer_l: frame was not available");
